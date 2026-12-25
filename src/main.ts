@@ -1608,6 +1608,17 @@ async function fbLoginPointerClick(wc:WebContents,point:{x:number;y:number}|null
   if(attachedHere){try{if(wc.debugger.isAttached())wc.debugger.detach();}catch{}}
  }
 }
+async function fbLoginPressEnter(wc:WebContents){
+ let attachedHere=false;
+ try{
+  if(!wc.debugger.isAttached()){wc.debugger.attach('1.3');attachedHere=true;}
+  const key={key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13};
+  await wc.debugger.sendCommand('Input.dispatchKeyEvent',{type:'rawKeyDown',...key});
+  await wc.debugger.sendCommand('Input.dispatchKeyEvent',{type:'keyUp',...key});
+  return true;
+ }catch{return false;}
+ finally{if(attachedHere){try{if(wc.debugger.isAttached())wc.debugger.detach();}catch{}}}
+}
 type FbLoginJob={profileId:string;tabId:string;running:boolean;phase:string;message:string;generation:number;queuePaused?:boolean;manualRequestId?:string;mobile?:boolean};
 let fbLoginJob:FbLoginJob|null=null;
 let fbLoginGeneration=0;
@@ -1706,13 +1717,13 @@ async function fbLoginMobileStart(accountData?:string){
       await new Promise(r=>setTimeout(r,1500));
       continue;
      }
-     await new Promise(r=>setTimeout(r,350));
+     await new Promise(r=>setTimeout(r,400));
      if(fbLoginJob!==job||!job.running||job.generation!==fbLoginGeneration||wc.isLoading())continue;
-     let clicked=Boolean(await wc.executeJavaScript(mobileLoginClickScript('login')).catch(()=>false));
-     if(!clicked){
-      const point=await wc.executeJavaScript(mobileLoginPointScript()).catch(()=>null);
-      clicked=await fbLoginPointerClick(wc,point);
-     }
+     const clickedDom=Boolean(await wc.executeJavaScript(mobileLoginClickScript('login')).catch(()=>false));
+     const point=await wc.executeJavaScript(mobileLoginPointScript()).catch(()=>null);
+     const clickedMouse=await fbLoginPointerClick(wc,point);
+     if(clickedMouse)await fbLoginPressEnter(wc);
+     const clicked=clickedMouse||clickedDom;
      loginAttempts++;loginLastAttemptAt=Date.now();loginSticky=true;
      manualLoginPrompt='';
      fbLoginSet(job,clicked?'waiting':'assist',clicked?'Заполнили логин и пароль, нажали синюю Log in.':'Поля заполнены, но синяя кнопка Log in не нажалась. Повторяю.');

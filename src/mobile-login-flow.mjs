@@ -63,7 +63,23 @@ export function mobileLoginClickScript(target) {
       el = document.querySelector('button[name="login"],#loginbutton button,button#loginbutton,[data-sigil*="login"]');
     }
     if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+    const pass = document.querySelector('input[name="pass"],input[id="pass"],input[type="password"]');
+    const form = (el.closest && el.closest('form')) || (pass && pass.closest && pass.closest('form'));
+    if (form && form.requestSubmit) { try { form.requestSubmit(el.tagName === 'BUTTON' ? el : undefined); } catch(e) {} }
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    const opts = {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy, button:0, buttons:1};
+    try { el.dispatchEvent(new PointerEvent('pointerdown', opts)); } catch(e) {}
+    el.dispatchEvent(new MouseEvent('mousedown', opts));
+    try { el.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, opts, {buttons:0}))); } catch(e) {}
+    el.dispatchEvent(new MouseEvent('mouseup', Object.assign({}, opts, {buttons:0})));
+    el.dispatchEvent(new MouseEvent('click', Object.assign({}, opts, {buttons:0})));
     el.click();
+    if (pass) {
+      pass.focus();
+      pass.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true}));
+      pass.dispatchEvent(new KeyboardEvent('keyup', {key:'Enter', code:'Enter', keyCode:13, which:13, bubbles:true}));
+    }
     return true;
   })()`;
 }
@@ -72,12 +88,16 @@ export function mobileLoginPointScript() {
   return `(() => {
     const re = /^(?:log in|login|войти)$/i;
     const label = e => (e.innerText || e.getAttribute('aria-label') || e.value || '').trim().replace(/\\s+/g, ' ');
-    const buttons = [...document.querySelectorAll('button,[role="button"],input[type="submit"]')];
-    let el = buttons.find(e => e.getClientRects().length && re.test(label(e)));
-    if (!el) el = document.querySelector('button[name="login"],#loginbutton button,button#loginbutton');
+    const nodes = [...document.querySelectorAll('button,[role="button"],input[type="submit"],div,a,span')];
+    const hits = nodes.filter(e => {
+      const r = e.getBoundingClientRect();
+      return r.width > 40 && r.height > 24 && re.test(label(e));
+    });
+    hits.sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width);
+    const el = hits[0] || document.querySelector('button[name="login"],#loginbutton button,button#loginbutton');
     if (!el || !el.getClientRects().length) return null;
     const r = el.getBoundingClientRect();
-    return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+    return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2)};
   })()`;
 }
 

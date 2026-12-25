@@ -1,9 +1,9 @@
 {
   "name": "fb-workspace",
   "productName": "FB Workspace",
-  "version": "0.15.309",
+  "version": "0.15.310",
   "releaseDate": "2026-12-25",
-  "releaseNote": "Очередь Лог FB 📱 открывает мобильную версию, заполняет логин и пароль и нажимает синюю Log in.",
+  "releaseNote": "Синяя Log in нажимается настоящим кликом мыши, а не только из страницы.",
   "description": "Local isolated browser profiles for macOS",
   "author": "FB Workspace",
   "private": true,
