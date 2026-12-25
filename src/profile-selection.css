@@ -1,0 +1,40 @@
+.profile-action-grid { anchor-name: --profile-actions }
+aside .profile-action-grid:has(.profile-selection:popover-open) .select-trigger {
+  background:#315a8b; border-color:#719fdc; color:white
+}
+aside .profile-selection {
+  position:fixed; position-anchor:--profile-actions; inset:auto;
+  left:anchor(left); bottom:calc(anchor(top) + 6px); width:anchor-size(width);
+  max-height:calc(100vh - anchor-size(height) - 145px); overflow:auto;
+  margin:0; padding:10px; background:#182538; color:#e8eefc;
+  border:1px solid #476083; border-radius:11px; box-shadow:0 10px 24px #0007;
+  font-size:12px; line-height:1.35; font-variant-numeric:tabular-nums
+}
+aside .profile-selection:popover-open { display:grid; gap:7px }
+.profile-selection .selection-heading { display:flex; align-items:center; justify-content:space-between; font-size:13px }
+aside .profile-selection :is(button,input) {
+  display:flex; justify-content:center; align-items:center; gap:4px;
+  padding:6px 4px; min-width:0; height:31px; border-radius:7px;
+  margin:0; background:#233955; color:#e1ebff; border:1px solid #405575;
+  font:inherit; font-size:11px
+}
+aside .profile-selection .selection-heading button { width:25px; height:25px; padding:0; font-size:18px }
+aside .profile-selection>button { justify-content:space-between; padding-inline:10px; font-size:12px }
+aside .profile-selection button b { color:#bcd8ff }
+aside .profile-selection button:hover:not(:disabled) { background:#345179; border-color:#759bd5 }
+aside .profile-selection button[aria-pressed=true] { background:#245fb9; border-color:#689fe7; color:#fff }
+.profile-selection .selection-pair,.profile-selection .selection-amount {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px
+}
+.profile-selection .selection-amount { grid-template-columns:1fr 1fr 1.3fr }
+aside .profile-selection .selection-amount>* { font-size:12px; font-weight:600 }
+aside .profile-selection input { width:100%; text-align:center; background:#111c2c }
+aside .profile-selection input::placeholder { color:#aabed9; font-weight:400 }
+.profile-selection .selection-origin {
+  border-top:1px solid #344965; padding-top:7px; color:#b2c5e0; font-size:11px; min-width:0
+}
+.profile-selection .selection-origin strong {
+  display:block; font-size:12px; margin-top:3px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; color:#f1f6ff
+}
+.profile-selection small { text-align:center; color:#adc2de; font-size:10px }
+.profile-selection small[role=alert] { color:#ffb6b0 }

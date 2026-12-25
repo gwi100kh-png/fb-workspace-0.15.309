@@ -1,0 +1,66 @@
+{
+  "name": "fb-workspace",
+  "productName": "FB Workspace",
+  "version": "0.15.309",
+  "releaseDate": "2026-12-25",
+  "releaseNote": "Очередь Лог FB 📱 открывает мобильную версию, заполняет логин и пароль и нажимает синюю Log in.",
+  "description": "Local isolated browser profiles for macOS",
+  "author": "FB Workspace",
+  "private": true,
+  "main": "dist/main.cjs",
+  "scripts": {
+    "prebuild": "npm run test:installer",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "dist:intel": "npm run check && npm run installer:intel",
+    "dist:apple": "npm run check && npm run installer:apple",
+    "configure:crm": "node scripts/configure-crm.mjs",
+    "test:crm": "node --test tests/crm-access.test.mjs tests/crm-electron.test.mjs",
+    "installer:intel": "npm run build && node scripts/build-mac.mjs x64",
+    "installer:apple": "npm run build && node scripts/build-mac.mjs arm64",
+    "installer:both": "npm run build && node scripts/build-mac.mjs both",
+    "updates:publish": "node scripts/publish-update.mjs",
+    "installer:local": "npm run build && node scripts/build-mac.mjs both --local",
+    "test:installer": "node --test tests/mac-installer.test.mjs"
+  },
+  "dependencies": {
+    "proxy-chain": "^3.0.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "44.4.5",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "linkedom": "^0.18.13",
+    "typescript": "^5.9.0"
+  },
+  "build": {
+    "appId": "local.fbworkspace.desktop",
+    "productName": "FB Workspace",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "forceCodeSigning": true,
+      "type": "distribution",
+      "identity": "-",
+      "notarize": false,
+      "hardenedRuntime": false,
+      "strictVerify": true
+    },
+    "artifactName": "FB-Workspace-${version}-${arch}.${ext}"
+  }
+}

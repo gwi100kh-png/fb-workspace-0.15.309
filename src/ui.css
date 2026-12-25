@@ -1,0 +1,828 @@
+*{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#172137;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:1px solid #dce2ec;border-radius:8px;padding:8px 10px;background:white;color:inherit}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus{outline:2px solid #699cff;outline-offset:2px}aside{position:fixed;inset:0 auto 0 0;width:250px;background:#101827;color:#e8eefc;display:flex;flex-direction:column;padding:24px 16px}.brand b{font-size:21px}.brand span{display:block;font-size:11px;color:#92a3be;margin-top:8px}.section{font-size:10px;letter-spacing:1.8px;color:#8d9cb7;margin:32px 8px 14px}.section span{float:right}nav{overflow:auto;flex:1;min-height:100px}.profile{display:flex;align-items:center;text-align:left;gap:10px;width:100%;background:transparent;color:#bac7de;border:0;margin:4px 0;padding:12px 8px}.profile.selected{background:#24385e;color:#fff}.profile>span:nth-child(2){overflow:hidden;overflow-wrap:anywhere;flex:1}.avatar{background:#33486c;padding:9px;border-radius:10px;color:#a9caff;font-weight:600}small{display:block;font-size:10px;margin-top:4px;color:#98abc9}kbd{font:10px sans-serif;color:#9ab0d0}aside form{border-top:1px solid #29354b;padding-top:16px}label{font-size:11px;color:#a2b0c9}input{border:1px solid #dce2ec;border-radius:8px;padding:8px 10px;min-width:0}aside input{width:100%;margin-top:8px;background:#1b263a;color:white;border-color:#34435c}.actions{display:flex;gap:6px;margin-top:8px}.actions button{font-size:10px;padding:8px 6px;background:#263957;color:#c9daf6;border:0}footer{font-size:10px;line-height:1.7;color:#8293b1;padding-top:20px}header{position:fixed;left:250px;right:0;top:0;height:106px;padding:14px 20px;background:white;border-bottom:1px solid #dce2ec}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.heading span{font-size:11px;color:#74819a}.toolbar{display:flex;gap:6px;height:35px}.toolbar form{flex:1;display:flex}.toolbar input{width:100%;background:#f5f7fa;font-size:12px}.toolbar button{padding:4px 10px}main{position:fixed;inset:106px 0 0 250px;display:grid;place-items:center;color:#7d889b}.error{position:fixed;left:16px;bottom:110px;width:218px;background:#6f2937;color:white;padding:12px;border-radius:10px;overflow-wrap:anywhere;font-size:12px}
+
+.delete{margin-top:12px;background:#382431;border:1px solid #68404c;color:#ffbbc5;font-size:11px}.sleep{display:flex;align-items:center;gap:6px;margin-top:18px;color:#d8e3f7}.sleep input{width:auto;margin:0}.hint{font-size:10px;color:#95a6c1;line-height:1.5;margin:8px 0 0}footer{padding-top:10px}.error{bottom:14px;max-height:150px;overflow:auto}aside{padding-top:18px;padding-bottom:14px}.section{margin-top:22px}
+aside{overflow-y:auto}aside>*{flex-shrink:0}nav{flex:1 0 140px;max-height:42vh;overflow:auto}.search{margin:0 0 8px}.section{margin:20px 8px 10px}.edit{background:#253a59;color:#d3e2fa;border:0;font-size:11px;margin:10px 0}.add-row{display:flex;gap:6px;align-items:center}.add-row input{margin:0;flex:1;width:0}.add-row button{background:#304b73;color:white;border:0}.add-row{margin-top:7px}.editor{position:relative;z-index:20;background:#f7f9fc;margin-top:12px}.editor label{display:block;margin-top:8px}select,textarea{font:inherit;background:#1b263a;color:#e2eafa;border:1px solid #34435c;border-radius:8px;padding:7px;width:100%;margin-top:7px}textarea{resize:vertical;min-height:60px}.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.5;color:#b1c0d8;max-height:70px;overflow:auto;margin:0 0 12px}.color-blue{background:#33486c;color:#b7d5ff}.color-green{background:#254e43;color:#a4e7c7}.color-amber{background:#594927;color:#ffe09e}.color-purple{background:#49355f;color:#dab9ff}.color-rose{background:#5c3445;color:#ffc0d4}.color-gray{background:#424b5a;color:#dde4ee}.profile.drop-before{box-shadow:inset 0 3px #8ab9ff}.profile.drop-after{box-shadow:inset 0 -3px #8ab9ff}.error{position:static;width:100%;margin-top:10px}.error button{padding:0 5px;float:right;background:transparent;color:white;border:0}.sleep{margin-top:14px}
+.filters{display:flex;gap:6px;margin-bottom:8px}.filters select{width:50%;font-size:11px;margin:0;padding:7px 4px}.note-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:11px;font-weight:400;line-height:1.4;color:#b3c2d9;margin-top:4px;overflow-wrap:anywhere}.avatar{min-width:38px;text-align:center;padding:9px 5px}.reset{background:transparent;color:#acc9f6;border:0;font-size:11px;padding:4px;margin-bottom:5px}.editor{position:relative;z-index:20;background:#f7f9fc;padding-bottom:8px}.edit{margin:5px 0}.profile>span:nth-child(2){min-width:0}
+
+.profile-row{position:relative}.profile-row .profile{min-height:62px}.profile-row .profile.selected{padding-right:38px}.profile.selected kbd{display:none}.profile-pencil{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;padding:0;background:#36527a;color:#e1edff;border:1px solid #506a90}.profile-pencil:hover{background:#486994}.toolbar form{min-width:0}.toolbar input{min-width:0}
+
+header{height:146px}main{top:146px}.tab-bar{display:flex;gap:6px;margin-top:10px;height:30px}.tab-scroll{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}.tab{display:flex;flex:0 1 170px;min-width:64px;background:#eef1f6;border-radius:7px 7px 0 0;border:1px solid #dce2ec}.tab.tab-active{background:#dce9fc;border-color:#95b5e6}.tab button{border:0;background:transparent;border-radius:0;font-size:11px;padding:5px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}.tab .tab-close{flex:0 0 25px;text-align:center;padding:3px;font-size:17px}.tab-add{padding:2px 8px}
+
+.proxy-indicator{display:flex;align-items:center;gap:6px;margin:0 7px 12px;font-size:10px;color:#acbdd5;min-height:18px}.proxy-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:#8491a6}.proxy-ok{background:#57d6a0}.proxy-error{background:#f48086}.proxy-checking{background:#f1cd70}.proxy-indicator button{margin-left:auto;padding:0 4px;border:0;background:transparent;color:#b6d2ff;font-size:15px}.profile-pencil{top:30px;transform:none}
+
+/* Compact profile sidebar and inline new-tab control. */
+aside{padding:14px 12px 10px}.brand b{font-size:18px}.brand span{font-size:10px;margin-top:4px}.section{margin:13px 6px 7px;font-size:9px;letter-spacing:1.3px}aside input{font-size:12px;padding:6px 8px;margin-top:5px}.search{margin-bottom:6px}.filters{gap:5px;margin-bottom:5px}.filters select{font-size:10px;padding:5px 4px}nav{max-height:none;min-height:120px;flex:1 0 120px}.profile-row .profile{min-height:44px;padding:6px;gap:7px;margin:2px 0;font-size:12px}.profile-row .profile.selected{padding-right:32px}.avatar{min-width:28px;font-size:11px;padding:6px 3px;border-radius:7px}.profile small{font-size:9px;margin-top:2px;line-height:1.3}.note-preview{font-size:10px;line-height:1.25;margin-top:2px}.profile kbd{font-size:9px}.profile-pencil{top:11px;right:5px;width:24px;height:24px}.profile-pencil svg{width:13px;height:13px}.proxy-indicator{margin:0 6px 5px;gap:5px;min-height:15px;font-size:9px;line-height:1.3}.proxy-dot{width:6px;height:6px}.proxy-indicator button{font-size:13px;min-width:22px;min-height:19px}.edit,.delete{font-size:10px;padding:6px 8px}.edit{margin:4px 0}.delete{margin-top:6px}.sleep{font-size:10px;margin-top:10px;gap:5px}aside select,aside textarea{font-size:12px;padding:5px 7px;margin-top:5px}aside form{padding-top:8px}.editor{position:relative;z-index:20;background:#f7f9fc;margin-top:7px}.editor label{margin-top:6px;font-size:10px}.hint{font-size:9px;line-height:1.4;margin-top:5px}footer{font-size:9px;padding-top:7px}.tab-add{flex:0 0 30px;align-self:stretch;margin-left:2px;padding:2px 5px}.tab-scroll{align-items:stretch}
+
+.profile-row .profile.selected{padding-right:60px}.profile-pencil{right:33px}.profile-trash{position:absolute;top:11px;right:5px;width:24px;height:24px;padding:0;display:grid;place-items:center;background:#412c3c;color:#ffb6c4;border:1px solid #745065;border-radius:8px}.profile-trash:hover{background:#66384b}
+
+.heading-actions{display:flex;align-items:center;gap:10px}.fast-toggle{font-size:11px;padding:3px 9px;background:#f2f4f8;border-color:#dce2ec}.fast-toggle.fast-on{background:#d8f4e5;color:#155c3c;border-color:#80cfa4}.heading{height:18px}
+
+header{height:180px}main{top:180px}.totp-bar{display:flex;align-items:center;gap:5px;height:28px;margin:0 0 6px;position:relative}.totp-bar label{font-size:11px;font-weight:600;color:#50617c}.totp-bar input{height:26px;padding:3px 7px;font-size:11px}.totp-bar #totp-secret{width:190px;min-width:60px;flex:0 1 190px}.totp-bar .totp-code{width:77px;flex:0 0 77px;font:600 15px ui-monospace,monospace;letter-spacing:1px;text-align:center;color:#172137}.totp-time{font-size:10px;color:#6b7890;width:27px;flex-shrink:0;font-variant-numeric:tabular-nums}.totp-expiring{color:#b35c13}.totp-bar button{height:25px;padding:2px 6px;font-size:10px}.totp-error{font-size:10px;color:#a12c42;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:900px){.totp-error{position:absolute;top:0;right:0;background:#fff;max-width:95px}.totp-bar #totp-secret{width:100px;flex-basis:100px}}
+
+/* Fixed profile tools, independent of page scroll and profile selection. */
+header{height:290px;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+main{top:290px}
+.heading{height:18px;min-height:18px;margin:0;gap:8px}
+.heading>b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heading-actions{flex-shrink:0}
+.totp-bar{margin:0;height:28px;min-height:28px}
+.bulk-links{width:min(100%,470px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:14px 51px 14px 27px;gap:4px;min-height:118px}
+.bulk-links label{font-size:10px;color:#63718a}
+.bulk-links textarea{width:min(100%,340px);white-space:pre;overflow:auto;overflow-wrap:normal;margin:0;min-height:0;height:51px;resize:none;background:#f7f9fc;color:#172137;border:1px solid #dce2ec;padding:5px 8px;font-size:11px;line-height:18px}
+.bulk-links textarea:focus-visible{outline:2px solid #699cff;outline-offset:1px}
+.bulk-actions{display:flex;gap:6px;align-items:stretch}
+.bulk-actions button{font-size:10px;padding:3px 8px}
+.bulk-actions .bulk-open{background:#2468cf;color:white;border-color:#2468cf}
+.toolbar{min-height:35px}
+.tab-bar{margin-top:0;min-height:30px}
+.global-controls{display:flex;align-items:center;gap:8px;margin-top:12px}
+.global-controls>span{font-size:9px;color:#92a3be}
+.global-controls .fast-toggle{background:#253a59;color:#d3e2fa;border-color:#344d70}
+.global-controls .fast-on{background:#1d4c40;color:#a8efd0;border-color:#3d8068}
+.totp-bar #totp-secret{flex:0 1 230px;width:230px}
+@media(max-width:760px){header{padding-left:10px;padding-right:10px}.totp-bar{gap:4px}.totp-bar #totp-secret{flex:1 1 70px;width:70px}.totp-error{top:27px;right:0;max-width:100%;z-index:1}.toolbar button{padding-left:6px;padding-right:6px}}
+
+.link-count{font-size:10px;line-height:14px;color:#63718a;white-space:nowrap}.link-count span{color:#a12c42}
+
+.profile-tools{display:flex;gap:18px;min-height:118px;overflow:auto}
+.profile-tools .bulk-links{width:340px;min-width:280px;flex:0 0 340px}
+.name-control{flex:1;min-width:270px;max-width:430px;font-size:11px}
+.name-control>b{font-size:11px;color:#50617c;display:block;margin-bottom:7px}
+.name-fields{display:flex;gap:6px}.name-fields input{min-width:0;width:50%;height:28px;font-size:11px;padding:5px 7px}
+.name-actions{display:flex;gap:6px;margin-top:6px}.name-actions button{font-size:10px;padding:4px 8px}
+.name-control p{font-size:10px;line-height:1.35;color:#63718a;margin:5px 0;max-height:40px;overflow:auto}
+@media(max-width:940px){.profile-tools .bulk-links{flex-basis:280px}.profile-tools{gap:12px}}
+
+.geo-control{flex:0 0 285px;min-width:285px;font-size:10px;max-height:125px;overflow:auto}
+.geo-control>b{display:block;font-size:11px;color:#50617c;margin-bottom:7px}
+.geo-fields,.geo-actions{display:flex;gap:5px;align-items:center}
+.geo-fields select{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #dce2ec;border-radius:7px;background:#f7f9fc;padding:5px;width:128px;height:28px;color:#172137}
+.geo-fields label{display:flex;align-items:center;gap:3px;color:#63718a;font-size:9px}
+.geo-fields input{width:38px;height:28px;padding:3px;font-size:11px}
+.geo-actions{margin-top:6px}.geo-actions button{font-size:10px;padding:4px 6px}
+.geo-control p{font-size:10px;line-height:1.35;color:#63718a;margin:5px 0}
+.geo-control details{font-size:9px;color:#63718a}.geo-control summary{cursor:pointer}.geo-control details div{padding:3px 0}
+.name-control{flex:0 0 285px;min-width:270px}
+.profile-tools{scrollbar-width:thin;max-height:132px}
+
+.geo-control{max-height:132px}.geo-control .geo-actions{flex-wrap:wrap;row-gap:3px}
+
+.mail-tabs{display:flex;gap:2px;flex:0 0 auto;align-items:center;border-right:1px solid #cdd5e0;padding-right:4px}.mail-tabs button{font-size:9px;line-height:14px;padding:2px 3px;width:43px;height:22px;min-width:0;border-radius:5px;background:#eef1f6}.mail-tabs button[aria-selected="true"]{background:#dce9fc;border-color:#95b5e6}
+
+
+.store-import{background:#fff;border:1px solid #dce2ec;border-radius:10px;padding:16px;margin:14px 0;display:flex;gap:10px;flex-wrap:wrap}.store-import label{width:100%;color:#42526b}.store-import input{flex:1;min-width:220px}.store-import p{width:100%;color:#68768c}
+
+
+.ext-icons{display:flex;gap:4px;margin-left:auto;align-items:center;flex-shrink:0}
+.ext-icon{width:28px;height:28px;padding:0;font-size:10px;font-weight:600;border-radius:6px;background:#253a59;color:#d3e2fa;border:1px solid #344d70;cursor:pointer}
+.ext-icon:hover:not(:disabled){background:#2d4a70}
+.ext-icon:disabled{opacity:0.5;cursor:default}
+
+.extract{margin-left:auto;background:#1d4c40;color:#a8efd0;border-color:#3d8068;font-size:11px;padding:4px 10px}
+.extract:hover{background:#246b5a}
+.extract.inote{margin-left:6px;background:#1a3d66;color:#c5ddff;border-color:#3d6ea8}
+
+
+.fill-bar{display:flex;gap:6px;align-items:center;margin:4px 0}
+.fill-login{flex:1;max-width:520px;font-size:11px;padding:3px 6px;background:#f7f9fc;border:1px solid #dce2ec;border-radius:4px}
+.fill-btn{font-size:11px;padding:3px 10px;background:#2468cf;color:white;border:none;border-radius:4px;cursor:pointer}
+.fill-btn:hover{background:#1a54b0}
+.fill-btn:disabled{opacity:0.5}
+
+
+.editor{background:#101827;color:#e8eefc;padding:16px;border-radius:10px}
+.editor label{color:#a2b0c9;display:block;margin-top:8px}
+.editor input,.editor textarea,.editor select{background:#1b263a;color:white;border:1px solid #34435c;width:100%}
+.editor .actions button{background:#263957;color:#c9daf6}
+
+
+.account-data{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:middle}
+.account-input{width:220px;max-width:28vw;height:26px;font-size:11px;padding:2px 6px;background:#f7f9fc;border:1px solid #dce2ec;border-radius:4px}
+.fill-btn{height:26px;font-size:10px;padding:0 8px}
+
+
+.top-row{display:flex;align-items:center;gap:8px;height:28px;margin:0 0 4px}
+.top-row .totp-bar{margin:0;flex:0 1 auto}
+
+
+.profile-check{flex-shrink:0;width:16px;height:16px;margin:0 2px}
+.select-all{display:flex;align-items:center;gap:6px;font-size:11px;color:#a2b0c9;margin:8px 0}
+.bulk-bar{display:flex;gap:6px;align-items:center;background:#1b263a;padding:8px;border-radius:8px;margin:8px 0;font-size:11px}
+.bulk-bar button{font-size:10px;padding:4px 8px;background:#263957;color:#c9daf6;border:1px solid #34435c}
+.bulk-form{background:#101827;padding:12px;border-radius:10px;margin:8px 0}
+.bulk-form label{display:block;margin-top:6px;font-size:11px;color:#a2b0c9}
+.bulk-form input,.bulk-form select,.bulk-form textarea{width:100%;background:#1b263a;color:white;border:1px solid #34435c;margin-top:2px}
+
+.profile-row .profile{flex:1;min-width:0}
+
+.profile-check{position:absolute;left:6px;top:14px;z-index:2;width:14px;height:14px;margin:0}
+.profile-row .profile{padding-left:26px}
+
+
+.bulk-proxies{display:flex;flex-direction:column;gap:4px;max-height:120px;overflow:auto;margin:4px 0}
+.proxy-check{display:flex;align-items:center;gap:6px;font-size:11px;color:#c9daf6}
+
+
+.section{display:flex;align-items:center;gap:8px}
+
+/* Single source for the top chrome: height follows content, site starts below the measured header. */
+header{height:auto !important;min-height:0;max-height:48vh;overflow:auto;padding:8px 12px !important;display:flex;flex-direction:column;gap:6px}
+main{top:var(--chrome,300px) !important}
+.toolbar{height:auto;min-height:32px;flex-wrap:wrap}
+.toolbar button{flex:0 1 auto;white-space:nowrap;padding:4px 8px}
+.profile-tools{flex-wrap:wrap;align-items:flex-start}
+.tab{min-width:48px}
+.tab button{max-width:160px}
+@media(max-width:900px){.toolbar button{padding:3px 6px;font-size:11px}.account-input{width:140px}}
+
+.tab-pin{flex:0 0 28px;font-size:9px;padding:2px}.tab-pinned{background:#e7f6ee}.mail-tabs button{width:22px;min-width:22px;max-width:22px;flex:0 0 22px;height:22px;padding:2px 0;white-space:nowrap}
+
+/* Compact pin at the left edge of each regular tab. */
+.tab .tab-pin{flex:0 0 22px;width:22px;max-width:22px;min-width:22px;padding:0;display:grid;place-items:center;color:#758198;border-radius:5px;background:transparent}
+.tab .tab-pin svg{display:block;pointer-events:none;transform:rotate(35deg)}
+.tab .tab-pin[aria-pressed="true"]{color:#2468cf;background:#dce9fc}
+.tab .tab-pin[aria-pressed="true"] svg{transform:none}
+.tab .tab-pin[aria-pressed="true"] .pin-head{fill:currentColor}
+.tab .tab-pin:hover:not(:disabled){background:#cdddf3;color:#174e9c}
+.tab .tab-pin:focus-visible{outline:2px solid #2468cf;outline-offset:-2px}
+
+.toolbar .mobile-toggle{flex:0 0 28px;width:28px;min-width:28px;height:28px;align-self:center;padding:0;display:grid;place-items:center;color:#758198;border-radius:6px}
+.toolbar .mobile-toggle[aria-pressed="true"]{color:#2468cf;background:#dce9fc;border-color:#95b5e6}
+.toolbar .mobile-toggle:hover:not(:disabled){background:#cdddf3;color:#174e9c}
+.toolbar .mobile-toggle:focus-visible{outline:2px solid #2468cf;outline-offset:2px}
+.toolbar .mobile-toggle svg{display:block;pointer-events:none}
+
+.setup-open{width:100%}.setup-panel{background:#182538;border:1px solid #31445f;border-radius:8px;padding:8px;margin:6px 0;font-size:11px;color:#e8eefc}.setup-panel b{display:block;margin-bottom:4px}.setup-panel button{background:#253a59;color:#d3e2fa;border:1px solid #3d5270;font-size:10px;padding:4px 8px}.setup-panel button:disabled{opacity:.4}.setup-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0}.setup-list{max-height:160px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin:4px 0}.setup-list label{display:flex;align-items:center;gap:6px;min-width:0}.setup-list input{width:14px;height:14px;flex:0 0 14px;margin:0}.setup-list span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.setup-log{max-height:120px;overflow:auto;font-size:10px;line-height:1.35;color:#c5d2e6;margin:4px 0}
+
+
+.setup-panel select{width:auto;margin:0;font-size:10px;padding:4px 6px;background:#253a59;color:#d3e2fa;border:1px solid #3d5270}
+
+.sidebar-tabs{display:flex;gap:5px;margin:12px 0 4px}.sidebar-tabs button{flex:1;font-size:11px;padding:7px 4px;background:#253a59;color:#d3e2fa;border:1px solid #405575}.sidebar-tabs button[aria-pressed=true]{background:#2468cf;color:white;border-color:#5595ef}.proxy-library{padding:4px 0 12px}.proxy-library h3{font-size:14px;color:#e2eafa;margin:12px 0 6px}.proxy-library label{display:block;font-size:11px;margin-top:9px;color:#c5d4eb}.proxy-library form>button{width:100%;margin-top:10px;background:#2468cf;color:white;border:0}.proxy-library-list article{border:1px solid #405575;border-radius:8px;padding:10px;margin-top:8px;color:#e2eafa;overflow-wrap:anywhere}.proxy-library-list small{display:block;color:#aebfd7;font-size:10px;margin-top:5px}.proxy-library-list button{margin-top:8px;font-size:10px}.proxy-library button:disabled{opacity:.5;cursor:default}
+
+.proxy-library-list article{padding:7px 9px;margin-top:6px}.proxy-library-heading{display:flex;align-items:center;gap:8px;min-width:0}.proxy-library-heading b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.proxy-library .proxy-remove{flex:none;margin:0;padding:4px 7px;background:#253a50;color:#d3e2fa;border:1px solid #486078;border-radius:6px;font-size:10px}.proxy-library .proxy-remove:hover:not(:disabled){background:#354d67;color:#fff}.proxy-library-list small{margin-top:3px;font-size:9px}.proxy-library textarea{line-height:1.5;min-height:100px}.proxy-limit{color:#ffacac;font-size:10px}
+
+/* Profile editor proxy controls: override full-width input and block label rules. */
+:is(.editor,.bulk-form) .proxy-none{background:#253a50;color:#d3e2fa;border:1px solid #486078;border-radius:6px;padding:5px 9px;font-size:11px;margin:5px 0}
+:is(.editor,.bulk-form) .proxy-none:hover{background:#354d67;color:#fff}
+:is(.editor,.bulk-form) .proxy-none[aria-pressed=true]{background:#304b70;border-color:#7799c4;color:#fff}
+:is(.editor,.bulk-form) .bulk-proxies{gap:2px;margin:4px 0;max-height:160px}
+:is(.editor,.bulk-form) .bulk-proxies .proxy-check{display:flex;align-items:center;gap:7px;margin:0;padding:4px 5px;min-height:25px;cursor:pointer;font-size:11px;line-height:1.3}
+:is(.editor,.bulk-form) .bulk-proxies .proxy-check input[type=checkbox]{flex:0 0 14px;width:14px;height:14px;min-width:14px;margin:0;padding:0;accent-color:#6da7f7;cursor:pointer}
+:is(.editor,.bulk-form) .bulk-proxies .proxy-check span{min-width:0;overflow-wrap:anywhere}
+:is(.editor,.bulk-form) .bulk-proxies .proxy-check:hover{background:#253a50;border-radius:5px}
+
+/* Compact sidebar selection and setup actions. */
+aside .select-all{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:8px 0;padding:0 0 0 6px;box-sizing:border-box;white-space:nowrap;line-height:20px;width:100%;cursor:pointer}
+aside .select-all input[type=checkbox]{width:14px;height:14px;flex:0 0 14px;min-width:14px;margin:0;padding:0;accent-color:#6da7f7}
+aside .undo-bottom{align-self:flex-start;margin:8px 0 0;padding:3px 0;background:transparent;color:#8e9db4;border:0;font-size:10px;line-height:16px}
+aside .undo-bottom:hover:not(:disabled){color:#d3e2fa;text-decoration:underline}
+aside .undo-bottom:disabled{opacity:.4}
+.setup-panel{min-width:0;max-width:100%;box-sizing:border-box}
+.setup-panel .setup-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin:7px 0}
+.setup-row>span{min-width:0;font-size:10px;white-space:nowrap}
+.setup-panel .setup-row>button{min-width:61px;padding:5px 7px}
+.setup-panel .setup-row>select{min-width:0;max-width:130px}
+.setup-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 0}
+.setup-secondary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0 0}
+.setup-panel .setup-actions>button,.setup-panel .setup-secondary-actions>button{min-width:0;width:100%;padding:6px 3px;box-sizing:border-box;white-space:nowrap}
+.setup-panel .setup-secondary-actions>button{background:#1b2b40;color:#aebfd7}
+
+/* Compact authentication row: spare width belongs to account data. */
+header .top-row{display:flex;align-items:center;gap:10px;height:auto;min-height:28px;flex-wrap:wrap}
+header .top-row .totp-bar{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin:0;max-width:100%}
+header .totp-bar #totp-secret{flex:0 0 112px;width:112px;min-width:0}
+header .totp-bar .totp-code{flex:0 0 73px;width:73px;margin:0}
+header .totp-bar button{flex:0 0 auto;margin:0;height:26px;padding:3px 6px}
+header .totp-bar .totp-time{flex:0 0 25px;width:25px;text-align:center;margin:0}
+header .totp-error{position:absolute;top:29px;left:0;right:auto;max-width:330px;background:#fff;z-index:2}
+header .account-data{display:flex;flex:1 1 260px;min-width:0;margin-left:0;gap:5px}
+header .account-input{flex:1 1 0;width:0;min-width:0;max-width:none;height:28px;padding:4px 7px}
+header .account-data .fill-btn{flex:0 0 auto;height:28px;margin:0}
+/* Align geo inputs on one baseline, remove inherited select top margin. */
+header .geo-control{flex:0 1 300px;min-width:280px}
+header .geo-fields{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:0}
+header .geo-fields select{flex:0 0 122px;width:122px;height:28px;margin:0;padding:4px 5px;box-sizing:border-box}
+header .geo-fields label{display:flex;align-items:center;gap:3px;margin:0;white-space:nowrap;line-height:28px}
+header .geo-fields input{flex:0 0 32px;width:32px;min-width:0;height:28px;margin:0;padding:2px;box-sizing:border-box}
+header .geo-control>b,header .name-control>b{margin-bottom:6px}
+header .toolbar form{flex:1 1 180px;min-width:100px}
+@media(max-width:900px){header .account-data{flex-basis:100%}header .top-row{row-gap:6px}}
+
+.setup-panel .setup-picker{margin:4px 0 10px;padding:7px;border:1px solid #344b68;border-radius:7px;background:#142033;min-width:0}
+.setup-panel .setup-search{display:block;width:100%;box-sizing:border-box;min-width:0;margin:0 0 6px;padding:6px 7px;font-size:11px;background:#1b2b40;color:#e2eafa;border:1px solid #405575;border-radius:6px}
+.setup-panel .setup-search:focus-visible{outline:2px solid #6da7f7;outline-offset:1px}
+.setup-panel .setup-picker .setup-list{margin:0;max-height:180px}
+.setup-panel .setup-picker .setup-list label{padding:3px 0}
+.setup-panel .setup-picker .hint{margin:5px 0 0}
+
+.heading-actions .page-zoom{display:inline-flex;gap:2px;padding:2px;border:1px solid #d6dfec;border-radius:7px;background:#f2f5fa;align-items:center}
+.heading-actions .page-zoom button{font-size:10px;line-height:14px;padding:2px 7px;border:0;border-radius:5px;background:transparent;color:#64748b;white-space:nowrap}
+.heading-actions .page-zoom button[aria-pressed=true]{background:#dce9fc;color:#174e9c}
+.heading-actions .page-zoom button:disabled{opacity:.5}
+header .heading{height:auto;min-height:26px}
+@media(max-width:760px){.heading-actions{gap:4px}.heading-actions>span{display:none}.heading-actions .page-zoom button{padding:2px 5px}}
+
+/* Whole-window zoom: allow controls to reflow within the reduced CSS viewport. */
+header>*{flex-shrink:0;min-width:0;max-width:100%}
+header .heading{flex-wrap:wrap;gap:6px}
+header .heading>b{min-width:0;max-width:100%}
+header .heading-actions{flex-wrap:wrap;min-width:0;max-width:100%}
+header .top-row .totp-bar{flex:0 1 auto;flex-wrap:wrap;height:auto;min-height:28px}
+header .totp-error{position:static;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+header .profile-tools .bulk-links,header .name-control,header .geo-control{min-width:0;max-width:100%;flex-shrink:1}
+header .bulk-links textarea{max-width:100%}
+header .bulk-actions,header .name-actions,header .geo-actions,header .geo-fields{flex-wrap:wrap}
+header .bulk-links{grid-template-rows:14px 51px 14px auto}
+header .tab-bar{height:auto;flex-wrap:wrap}
+header .tab-scroll{flex-basis:160px;min-height:30px}
+header .mail-tabs{flex-wrap:wrap;max-width:100%}
+header .toolbar button{max-width:100%;white-space:normal}
+header .account-data{flex-wrap:wrap}
+header .account-input{flex:1 1 100px}
+main{min-width:0;overflow:auto;padding:12px;text-align:center}
+
+/* Keep links, name and GEO together instead of wrapping GEO below a scroll area. */
+header{max-height:calc(100vh - 80px)}
+header .profile-tools{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:12px;align-items:start;min-height:0;max-height:none;overflow:visible}
+header .profile-tools .bulk-links,header .profile-tools .name-control,header .profile-tools .geo-control{width:100%;min-width:0;max-width:none;max-height:none;overflow:visible}
+header .profile-tools .bulk-links{grid-template-rows:auto 42px auto auto;min-height:0;gap:4px}
+header .bulk-links textarea{width:100%;height:42px;padding:3px 6px;line-height:17px}
+header .bulk-links label,header .link-count{white-space:normal;overflow-wrap:anywhere;line-height:14px}
+header .bulk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+header .bulk-actions button{min-width:0;padding:3px 4px;white-space:normal;overflow-wrap:anywhere}
+header .name-fields{gap:4px}
+header .name-fields input{width:0;flex:1 1 0;padding:4px 5px}
+header .name-actions{gap:4px}
+header .name-actions button,header .geo-actions button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+header .geo-fields{gap:4px;align-items:center}
+header .geo-fields select{flex:1 1 105px;width:auto;min-width:0;max-width:122px}
+header .geo-control>b,header .name-control>b{overflow-wrap:anywhere}
+
+/* Compact global controls and collapsible profile tools. */
+aside .global-controls{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+aside .global-controls .fast-toggle{padding:4px 5px;font-size:10px;white-space:nowrap}
+aside .page-zoom{display:inline-flex;gap:1px;padding:2px;border:1px solid #344d70;border-radius:6px;background:#18263c}
+aside .page-zoom button{padding:3px 4px;font-size:10px;line-height:15px;border:0;border-radius:4px;background:transparent;color:#acbdd5}
+aside .page-zoom button[aria-pressed=true]{background:#36567d;color:#e7f2ff}
+aside .global-controls .memory-count{font-size:10px;white-space:nowrap;color:#afc5df}
+header .active-profile-name{flex:0 1 auto;max-width:160px;padding:4px 7px;border-radius:6px;background:#e5f1ff;color:#245b96;font-size:12px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .top-row{gap:6px}
+header .tools-panel{min-width:0;border:1px solid #e0e7f0;border-radius:7px}
+header .tools-disclosure{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:12px;width:100%;padding:5px 28px 5px 7px;text-align:left;font-size:10px;line-height:16px;color:#60758e;background:#f5f8fc;border:0;border-radius:6px}
+header .tools-disclosure>span{min-width:0;overflow-wrap:anywhere}
+header .tools-disclosure .disclosure-icon{position:absolute;right:9px;top:4px;font-size:15px;color:#3e6590}
+header .profile-tools{padding:6px 7px 7px}
+header .profile-tools[hidden]{display:none}
+header .toolbar .tab-cleanup{flex:0 0 auto;min-width:28px;padding:3px 6px;font-size:17px;line-height:23px;color:#506b8d}
+
+/* Identical column geometry for the disclosure and its content. */
+header .tools-disclosure{padding:5px 7px;grid-template-rows:16px}
+header .tools-disclosure>span:not(.disclosure-icon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .tools-disclosure>span:nth-child(3){padding-right:22px}
+/* Status messages must never grow the header or change the page's fit zoom. */
+header .profile-tools{height:132px;min-height:132px;max-height:132px;grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden}
+header .profile-tools .bulk-links,header .profile-tools .name-control,header .profile-tools .geo-control{height:100%;min-height:0;max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable;overscroll-behavior:contain}
+header .profile-tools .bulk-links{align-content:start}
+header .profile-tools .name-control p{max-height:none;overflow:visible}
+header .toolbar .tab-cleanup{display:inline-flex;align-items:center;justify-content:center;padding:4px 6px}
+header .tab-cleanup svg{width:19px;height:19px;flex:none}
+
+.bulk-bar{gap:5px;flex-wrap:wrap}
+.bulk-bar>span{flex:1;white-space:nowrap}
+.bulk-bar button.bulk-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 27px;width:27px;height:27px;padding:5px}
+.bulk-bar .bulk-icon svg{width:15px;height:15px}
+.bulk-bar button.bulk-delete{background:#412c3c;color:#ffb6c4;border-color:#745065}
+.bulk-bar button.bulk-delete:hover:not(:disabled){background:#66384b}
+
+.proxy-indicator{min-width:0;gap:4px}
+.proxy-indicator .proxy-status{flex:0 1 auto;min-width:0}
+.proxy-indicator .profile-proxy-name{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9caff}
+.proxy-indicator button{flex-shrink:0}
+.setup-log{overflow-anchor:none;overscroll-behavior:contain}
+
+.proxy-bulk-actions{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+.proxy-bulk-actions label{display:flex;gap:5px;align-items:center;margin:0}
+.proxy-bulk-actions input[type=checkbox],.proxy-library-heading .proxy-select{width:14px;height:14px;flex:0 0 14px;margin:0;padding:0;accent-color:#6da7f7}
+
+.profile-order-toggle{align-self:flex-start;margin:2px 0 6px;padding:4px 7px;font-size:10px;background:#1b2b40;border-color:#344d70;color:#b7d2f5}
+
+.profile-search-row{display:flex;align-items:center;gap:5px;margin:0 0 6px;min-width:0}
+aside .profile-search-row .search{flex:1 1 0;width:0;min-width:0;margin:0;height:30px}
+aside .profile-search-row .profile-order-toggle{display:flex;align-items:center;justify-content:center;align-self:auto;flex:0 0 30px;width:30px;height:30px;margin:0;padding:4px;border-radius:7px}
+.profile-search-row .profile-order-toggle svg{width:21px;height:21px}
+
+/* One compact row; the setup editor expands beneath all six actions. */
+.profile-action-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:8px 0;flex-shrink:0}
+aside .profile-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:49px;margin:0;padding:6px 0;border:1px solid transparent;border-radius:7px;background:#253a59;color:#d3e2fa}
+aside .profile-action svg{display:block;width:19px;height:19px;flex-shrink:0}
+aside .profile-action span{font-size:8px;line-height:11px;letter-spacing:-.2px;white-space:nowrap}
+aside .profile-action:hover:not(:disabled){background:#345179;color:#fff}
+aside .profile-action[aria-pressed=true],aside .profile-action[aria-expanded=true]{background:#315a8b;border-color:#719fdc;color:#fff}
+.profile-action-grid>.setup-panel{grid-column:1/-1;min-width:0}
+
+/* Compact sleep controls on a single line. */
+aside .sleep-row{display:flex;align-items:center;gap:7px;margin-top:7px;min-width:0}
+aside .sleep-row .sleep{margin:0;flex:0 0 auto;white-space:nowrap;font-size:11px;gap:5px}
+aside .sleep-row .sleep input{width:13px;height:13px;margin:0;flex:0 0 13px}
+aside .sleep-row select{flex:1;min-width:0;width:auto;margin:0;padding:3px 5px;height:27px;font-size:11px;border-radius:6px}
+
+/* Four setup actions stay inside the narrow sidebar. */
+.setup-panel .setup-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.create-fp{white-space:nowrap;font-weight:600;color:#175fc5}.fp-status{font-size:11px;line-height:16px;padding:3px 8px;color:#345170;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Four compact tool columns, with one stable-height Farm log. */
+header .profile-tools,header .tools-disclosure{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.15fr);gap:10px}
+header .profile-tools{height:156px;min-height:156px;max-height:156px}
+header .tools-disclosure>span:nth-child(3){padding-right:0}
+header .tools-disclosure>span:nth-child(4){padding-right:22px}
+header .profile-tools input,header .profile-tools select{min-width:0;max-width:100%}
+header .profile-tools .name-fields{gap:4px}
+header .profile-tools .name-fields input{width:0;flex:1}
+header .profile-tools .geo-fields{flex-wrap:wrap;gap:4px}
+header .profile-tools .geo-fields select{flex:1 1 95px;width:95px}
+header .farm-control{display:grid;grid-template-rows:auto minmax(0,1fr) 23px;gap:6px;min-width:0;min-height:0;height:100%;border-left:1px solid #e0e7f1;padding-left:9px}
+header .farm-buttons{display:flex;flex-flow:row nowrap;flex-shrink:0;gap:4px;overflow-x:auto;scrollbar-width:thin}
+header .farm-log{overflow:auto;min-height:0;min-width:0;border:1px solid #dce4ef;border-radius:6px;background:#f7f9fc;padding:5px;font-size:10px;line-height:1.45;color:#405b7c;overflow-wrap:anywhere;scrollbar-width:thin;overscroll-behavior:contain}
+header .farm-log>div+div{margin-top:4px}
+header .farm-empty{color:#8290a4}
+header .farm-actions{display:flex;gap:5px;min-height:23px}
+header .farm-actions button{flex:1;font-size:10px;padding:2px 5px}
+header .farm-actions .farm-stop{color:#b83a3a;background:#fff5f5;border-color:#efcaca}
+
+.clear-all-cache{width:100%;margin:5px 0;font-size:11px;padding:6px}.cache-cleanup-status{font-size:10px;line-height:1.4;color:#60758e;padding:3px 5px;overflow-wrap:anywhere}
+
+aside .clear-all-cache{background:#253a59;color:#e8eefc;border:1px solid #405575}
+aside .clear-all-cache:hover:not(:disabled){background:#345179;color:#fff;border-color:#6387b6}
+aside .clear-all-cache:active:not(:disabled){background:#1d2e48}
+aside .clear-all-cache:disabled{background:#1b263a;color:#a8b7ce;border-color:#34435c;opacity:1;cursor:default}
+aside .cache-cleanup-status{color:#c5d2e6}
+
+/* Compact profile creation/editing; scoped to the sidebar editor only. */
+aside .editor{padding:10px;border:1px solid #2d3c55;border-radius:10px}
+aside .editor>label{margin-top:8px;font-size:10px;line-height:1.3}
+aside .editor>label:first-child{margin-top:0}
+aside .editor input:not([type=checkbox]),aside .editor select{height:29px;margin-top:4px;padding:5px 8px;border-radius:7px}
+aside .editor textarea{margin-top:4px;padding:5px 8px;border-radius:7px;line-height:16px;resize:vertical}
+aside .editor #note{height:28px;min-height:28px;max-height:100px}
+aside .editor #cookiesImport{min-height:44px;font-size:11px;overflow:auto}
+aside .editor .editor-check{display:flex;align-items:center;gap:7px;margin:10px 0 3px;cursor:pointer;color:#d8e3f5;font-size:11px;line-height:16px}
+aside .editor .editor-check input[type=checkbox]{width:14px;height:14px;min-width:14px;flex:0 0 14px;padding:0;margin:0;accent-color:#6da7f7}
+aside .editor .editor-check span{min-width:0}
+aside :is(.editor,.bulk-form) .editor-proxies{margin-top:10px;padding:7px;background:#152033;border:1px solid #2d3c55;border-radius:8px}
+aside :is(.editor,.bulk-form) .editor-proxy-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#aebed6;font-size:10px}
+aside :is(.editor,.bulk-form) .editor-proxy-heading .proxy-none{margin:0;padding:3px 6px;font-size:10px;border-radius:5px}
+aside :is(.editor,.bulk-form) .bulk-proxies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;max-height:108px;margin:5px 0 0;overflow:auto}
+aside :is(.editor,.bulk-form) .bulk-proxies:empty{display:none}
+aside :is(.editor,.bulk-form) .bulk-proxies .proxy-check{padding:4px 3px;min-height:24px;font-size:10px;gap:5px}
+aside :is(.editor,.bulk-form) .bulk-proxies .proxy-check span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside :is(.editor,.bulk-form) .bulk-proxies .proxy-check:has(input:checked){background:#253b59;border-radius:5px;color:#fff}
+aside .editor .actions{display:flex;gap:6px;margin-top:10px}
+aside .editor .actions button{flex:1;margin:0;padding:7px 5px;border-radius:7px}
+aside .editor .actions button[type=submit]{background:#3564bf;color:#fff}
+aside .editor .actions button[type=submit]:hover:not(:disabled){background:#4376d6}
+
+.farm-queue-panel fieldset{margin:0;padding:0;border:0;min-width:0}
+.farm-queue-panel legend{font-size:11px;color:#c5d2e6;padding:4px 0}
+.farm-queue-panel input[type=search]{width:100%;min-width:0;background:#1b263a;color:#fff;border:1px solid #405575}
+.farm-task-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,68px),1fr));gap:5px 4px;border-top:1px solid #34435c;margin-top:8px;padding-top:8px}
+.farm-task-choices label{display:flex;align-items:center;gap:4px;font-size:10px;line-height:1.3;white-space:normal;min-width:0;color:#e8eefc;cursor:pointer}
+.farm-task-choices input[type=checkbox]{width:13px;height:13px;flex:0 0 13px;margin:0;padding:0;accent-color:#6da7f7}
+.farm-queue-geo{margin-top:8px;color:#c5d2e6}.farm-queue-geo label{display:block;font-size:10px;min-width:0}
+.farm-queue-geo select,.farm-queue-geo input{width:100%;min-width:0;background:#1b263a;color:#fff;border:1px solid #405575;margin:3px 0 0}
+.farm-queue-geo>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.farm-queue-actions{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px}
+.farm-queue-actions button{padding:5px 2px}.farm-queue-panel .farm-skip-profile{width:100%;margin-top:6px;background:#334764;color:#f1f5ff;border-color:#637b9e}
+.farm-queue-warning{font-size:10px;line-height:1.4;color:#ffd496}.farm-queue-panel .setup-log{max-height:180px;overflow-wrap:anywhere}
+
+.profile-action-grid>.profile-action{order:0}
+.profile-action-grid>.setup-panel{order:1}
+
+.farm-task-choices label>span{min-width:0;overflow-wrap:anywhere}.bm-check-results{max-height:360px;overflow:auto}.bm-check-result{padding:8px;margin:6px 0;border:1px solid #455775;border-radius:8px;display:grid;gap:4px}.bm-check-result small{overflow-wrap:anywhere;color:#adbad0}.bm-check-result.restricted{border-color:#df7777}.bm-check-result.clear_recent{border-color:#64a98a}
+
+aside .stop-all-automations{width:100%;margin:4px 0;padding:6px;background:#253247;color:#c6d1e3;border:1px solid #40516b;border-radius:8px;font-size:11px;font-weight:500}aside .stop-all-automations:hover:not(:disabled){background:#30415c;border-color:#607797}aside .stop-all-automations:disabled{opacity:.6}
+
+/* Compact sidebar header; multi-line profile names pasted from spreadsheets. */
+aside{padding-top:9px;padding-bottom:3px}
+aside .global-controls{margin-top:7px;gap:5px}
+aside .sidebar-tabs{margin-top:8px;margin-bottom:0;gap:5px}
+aside .section{margin:8px 4px 5px}
+aside .profile-search-row{margin-bottom:4px;align-items:flex-start}
+aside .profile-search-row textarea.search{flex:1;min-width:0;width:100%;min-height:30px;height:auto;max-height:70px;margin:0;padding:6px 8px;resize:none;overflow:auto;line-height:18px;font-size:12px;white-space:pre;overflow-wrap:normal}
+aside .profile-search-row textarea.search:focus{outline:2px solid #699cff;outline-offset:2px}
+aside .filters{margin-bottom:3px}
+aside .reset{margin-top:2px;margin-bottom:4px;padding:4px 6px}
+
+/* GEO shares the Farm controls and execution log. */
+header .profile-tools,header .tools-disclosure{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.6fr)}
+header .tools-disclosure>span:nth-child(3){padding-right:22px}
+header .farm-control{display:flex;flex-direction:column;gap:5px;min-height:0}
+header .farm-log{flex:1;min-height:32px}
+header .farm-geo-settings[hidden]{display:none}
+header .farm-geo-settings .geo-control{display:flex;align-items:center;flex-wrap:wrap;gap:5px;width:100%;min-width:0;max-width:none;max-height:none;height:auto;padding:0;border:0;overflow:visible}
+header .farm-geo-settings .geo-fields{flex:1;flex-wrap:wrap;gap:4px}
+header .farm-geo-settings .geo-actions{margin:0}
+header .farm-geo-settings .geo-fields select{width:115px}
+header .farm-actions{flex-shrink:0;flex-wrap:wrap}
+
+/* Keep two visible search lines and group each proxy with its profile. */
+aside .profile-search-row textarea.search{max-height:50px}
+aside .profile-row .profile{margin-bottom:0;padding-bottom:2px;min-height:38px}
+aside .profile-row .proxy-indicator{margin-top:0;margin-bottom:6px;min-height:16px;line-height:1.2}
+aside .profile-search-missing{font-size:10px;line-height:1.35;color:#e8bba3;max-height:42px;overflow:auto;overflow-wrap:anywhere;margin:0 4px 4px}
+
+/* Collapsible sidebar filters. */
+aside .profile-filter-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;margin:0;padding:5px;background:#1b2b40;color:#b7d2f5;border:1px solid #344d70;border-radius:7px}
+aside .profile-filter-toggle svg{width:19px;height:19px}
+aside .profile-filter-toggle[aria-expanded="true"],aside .profile-filter-toggle.has-filters{background:#304e75;border-color:#6c92c4;color:#fff}
+aside #profile-filter-panel[hidden]{display:none}
+aside #profile-filter-panel .filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+aside #profile-filter-panel .filters select{width:100%;min-width:0}
+
+aside .profile-search-buttons{display:grid;grid-template-columns:30px 30px;gap:4px;flex:0 0 64px;align-items:start}
+aside .profile-search-clear{grid-column:1 / -1;margin:0;padding:2px 3px;min-height:18px;font-size:10px;line-height:13px;border:1px solid #344d70;border-radius:5px;background:#1b2b40;color:#b7d2f5}
+aside .profile-search-clear:hover{background:#304e75;color:#fff}
+
+/* Name and GEO share one collapsible settings area in Farm. */
+header .profile-tools,header .tools-disclosure{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+header .tools-disclosure>span:nth-child(2){padding-right:22px}
+header .farm-name-settings[hidden]{display:none}
+header .farm-name-settings .name-control{display:flex;align-items:center;gap:6px;width:100%;min-width:0;max-width:none;height:auto;padding:0;border:0}
+header .farm-name-settings .name-fields{flex:1;min-width:0}
+header .farm-name-settings .name-actions{margin:0;flex-shrink:0}
+
+/* Compact, fixed tools height: progress and settings never push the page down. */
+header .profile-tools{height:132px;min-height:132px;max-height:132px;flex-shrink:0;overflow:hidden}
+header .farm-control{min-height:0;max-height:100%;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+header .farm-name-settings,header .farm-geo-settings{flex-shrink:0}
+header .farm-log{flex:1 1 0;min-height:25px}
+
+/* Reserve a separate control column without changing the browser position. */
+header .farm-process{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:6px;flex:1 1 0;min-height:25px;overflow:hidden}
+header .farm-process .farm-log{min-height:0;min-width:0}
+header .farm-process .farm-actions{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;min-height:0;min-width:0;overflow:auto;padding:5px;border:1px solid #dce4ef;border-radius:6px;background:#f7f9fc;scrollbar-width:thin;overscroll-behavior:contain}
+header .farm-process .farm-actions button{flex:0 0 auto;min-height:23px;white-space:normal;overflow-wrap:anywhere}
+
+/* Creation fields share one compact row; editing existing profiles stays unchanged. */
+aside .editor .create-profile-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1.2fr);gap:5px}
+aside .editor .create-profile-row>div{min-width:0}
+aside .editor .create-profile-row label{margin:0;font-size:10px;line-height:1.3}
+aside .editor .create-profile-row input,aside .editor .create-profile-row select{min-width:0;width:100%;padding-left:5px;padding-right:5px}
+aside .editor .create-profile-row select{font-size:10px;text-overflow:ellipsis}
+
+/* Proxy card: account count and compact delete action aligned right. */
+.proxy-library-heading .proxy-account-count,.proxy-library-heading .proxy-remove-icon{flex:0 0 24px;width:24px;height:24px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #486078;border-radius:6px;background:#253a50;color:#d3e2fa;font-size:11px;line-height:1}
+.proxy-library-heading .proxy-account-count{cursor:help;font-variant-numeric:tabular-nums}
+.proxy-library-heading .proxy-remove-icon svg{width:14px;height:14px}
+.proxy-library-list .proxy-full-details{display:block;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;line-height:1.45;margin-top:5px}
+
+/* Mutually exclusive protocol checkmarks on one line. */
+.proxy-library .proxy-protocol{display:flex;align-items:center;gap:16px;margin:2px 0 10px;flex-wrap:nowrap}
+.proxy-library .proxy-protocol label{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;white-space:nowrap}
+.proxy-library .proxy-protocol input{appearance:none;display:grid;place-content:center;flex:0 0 14px;width:14px;height:14px;padding:0;margin:0;border:1px solid #7791b3;border-radius:3px;background:#1b263a;cursor:pointer}
+.proxy-library .proxy-protocol input:checked{background:#6da7f7;border-color:#6da7f7}
+.proxy-library .proxy-protocol input:checked::after{content:'✓';color:#101827;font-size:12px;font-weight:700;line-height:1}
+.proxy-library .proxy-protocol input:disabled{opacity:.5;cursor:default}
+
+.proxy-bulk-buttons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.proxy-library .proxy-refresh{flex:0 0 24px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:#253a50;border:1px solid #486078;border-radius:6px;color:#d3e2fa;font-size:19px;line-height:1}
+.proxy-library .proxy-refresh:hover:not(:disabled){background:#354d67}
+.proxy-library .proxy-refresh-ok{background:#193d32;color:#79e5af;border-color:#3c8869}
+.proxy-library .proxy-refresh-error{background:#482838;color:#ff9caa;border-color:#a75669}
+.proxy-library .proxy-refresh-checking{background:#423a22;color:#f5d47e;border-color:#8c7843;opacity:1}
+.proxy-library-heading{gap:6px}
+
+.cookie-append-help{font-size:11px;line-height:1.4;overflow-wrap:anywhere;margin:7px 0;color:#abbcd6}
+
+.creation-report{margin:10px 0;padding:10px;border:1px solid #796642;border-radius:9px;color:#f1d89b;font-size:11px;line-height:1.5}.creation-report>div{max-height:140px;overflow:auto;overflow-wrap:anywhere}.creation-report button{background:#263957;color:#c9daf6;margin-top:6px}
+
+/* Automation Studio v1 — draft-only UI */
+
+.studio-launch{background:#243550;color:#e9f1ff;border:1px solid #526784;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:650;white-space:nowrap}
+
+.outlook-automation-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#17243a;border-top:1px solid #344861;padding:7px 12px}.outlook-automation-control button{border:1px solid #6485b9;background:#456da9;border-radius:7px;color:white;font-weight:650;padding:7px 13px;cursor:pointer}.outlook-automation-control button:disabled{opacity:.55;cursor:not-allowed}.outlook-automation-control .outlook-stop{background:#34435d}.outlook-automation-status{font-size:12px;color:#cbd8ee;flex:1;min-width:160px}
+
+/* 0.15.203: compact Recorder next to Fast/zoom indicators. */
+aside .global-controls{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+aside .studio-launch{padding:3px 7px;font-size:10px;line-height:1.4;border-radius:6px;background:#253a59;color:#d3e2fa;border:1px solid #405a7b;font-weight:650;margin-left:auto}
+aside .studio-launch:hover{background:#334e72}
+header .farm-outlook-progress{border-top:1px solid #dce4ef;padding-top:3px;color:#295b96}
+
+/* 0.15.204: recorder in brand row, no empty header right column. */
+aside .brand{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:27px}
+aside .brand b{white-space:nowrap;font-size:17px;letter-spacing:-.3px}
+aside .brand .studio-launch{margin:0;flex:0 0 auto;padding:4px 7px;font-size:10px;line-height:1.15;border-radius:6px;background:#253a59;color:#d3e2fa;border:1px solid #405a7b}
+aside .global-controls{margin-top:5px;flex-wrap:nowrap}
+.farm-outlook-address{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:5px 0;padding:6px 7px;background:#eef5ff;border:1px solid #c9d9ef;border-radius:6px;color:#244875;font-size:11px}
+.farm-outlook-address strong{font-size:10px}
+.farm-outlook-address code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;user-select:all;overflow-wrap:anywhere}
+.farm-outlook-address button{padding:3px 7px;font-size:10px;background:#e0edff;color:#204d88;border-color:#b9cdec}
+
+/* Feedback after a successful recovery-address copy */
+.farm-outlook-address button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s ease}
+.farm-outlook-address button.copy-confirmed{background:#1e8751!important;color:#fff!important;border-color:#167346!important;transform:scale(1.03)}
+/* v0.15.206: FARM gains a separate two-factor setup action after Create BM. */
+
+/* 0.15.210: non-blocking cache report, compact footer. */
+.cache-cleanup-toast{
+ position:fixed;z-index:99999;right:20px;bottom:20px;
+ width:min(460px,calc(100vw - 40px));max-height:min(260px,45vh);
+ display:flex;gap:10px;align-items:flex-start;padding:13px 12px 13px 15px;
+ overflow:auto;border:1px solid #4b6d9f;border-radius:11px;
+ background:#182944;color:#eaf2ff;box-shadow:0 12px 35px rgba(0,0,0,.24);
+ font-size:12px;line-height:1.5;overflow-wrap:anywhere;
+}
+.cache-cleanup-toast span{flex:1;min-width:0}
+.cache-cleanup-toast button{flex:0 0 auto;margin:-6px -4px 0 0;background:transparent;border:0;color:#eaf2ff;font-size:21px;padding:2px 6px}
+aside .sidebar-bottom-line{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-height:18px;margin-top:2px}
+aside .sidebar-bottom-line footer{min-width:0;margin:0;padding:0;font-size:10px;line-height:1.3;white-space:nowrap}
+aside .sidebar-bottom-line .undo-bottom{flex:0 0 auto;align-self:auto;margin:0 0 0 auto;padding:0;line-height:16px;white-space:nowrap}
+
+/* 0.15.211 — all top sidebar controls in one compact row. */
+aside{padding-left:9px;padding-right:9px;padding-top:8px}
+aside .sidebar-topline{display:flex;align-items:center;gap:3px;min-width:0;min-height:26px;width:100%;flex-shrink:0}
+aside .sidebar-topline .brand{display:block;min-width:0;flex:0 1 auto;min-height:0;overflow:hidden}
+aside .sidebar-topline .brand b{display:block;font-size:10px;line-height:1.1;letter-spacing:-.38px;white-space:nowrap;color:#f0f4ff}
+aside .sidebar-topline .global-controls{display:flex;align-items:center;flex:0 0 auto;gap:2px;flex-wrap:nowrap;margin:0;min-width:0}
+aside .sidebar-topline .global-controls .fast-toggle{font-size:8px;padding:4px 3px;line-height:13px;border-radius:6px;white-space:nowrap}
+aside .sidebar-topline .page-zoom{gap:0;padding:1px;border-radius:5px}
+aside .sidebar-topline .page-zoom button{font-size:8px;line-height:13px;padding:3px 2px;border-radius:4px}
+aside .sidebar-topline .global-controls .memory-count{font-size:8px;white-space:nowrap}
+aside .sidebar-topline .studio-launch{margin:0 0 0 auto;padding:4px 3px;font-size:8.5px;line-height:13px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+aside .sidebar-tabs{margin-top:5px;margin-bottom:0}
+aside .sidebar-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0;margin-top:auto;padding-top:5px}
+aside .sidebar-quick-actions .stop-all-automations,aside .sidebar-quick-actions .clear-all-cache{width:100%;min-width:0;min-height:28px;margin:0;padding:5px 3px;font-size:10px;line-height:1.2;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis}
+
+/* 0.15.212: верхняя строка без названия приложения */
+aside .sidebar-topline{justify-content:space-between}
+
+/* 0.15.213 — use the full sidebar width for top controls. */
+aside .sidebar-topline{gap:6px;justify-content:stretch;min-height:34px}
+aside .sidebar-topline .global-controls{flex:1 1 auto;min-width:0;gap:5px;justify-content:space-between}
+aside .sidebar-topline .global-controls .fast-toggle{flex:1 1 auto;min-width:0;padding:6px 7px;font-size:11px;line-height:17px}
+aside .sidebar-topline .page-zoom{display:flex;flex:1 1 auto;min-width:0;gap:2px;padding:2px;border-radius:7px}
+aside .sidebar-topline .page-zoom button{flex:1 1 0;min-width:0;padding:5px 4px;font-size:11px;line-height:17px}
+aside .sidebar-topline .global-controls .memory-count{flex:0 0 auto;font-size:11px;padding:0 2px}
+aside .sidebar-topline .studio-launch{flex:0 0 auto;margin:0;padding:7px 8px;font-size:11px;line-height:17px;border-radius:7px}
+
+/* 0.15.214 — fixed-width allocation: controls never overflow their own surfaces.
+   The sidebar is 250px wide with 9px side padding (232px usable). */
+aside .sidebar-topline{
+  display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:stretch;
+  width:100%;min-width:0;gap:4px;min-height:32px;max-width:100%;
+}
+aside .sidebar-topline .global-controls{
+  display:grid;grid-template-columns:66px minmax(0,1fr) 21px;
+  gap:3px;align-items:stretch;width:100%;min-width:0;margin:0;
+}
+aside .sidebar-topline .global-controls .fast-toggle{
+  display:flex;align-items:center;justify-content:center;min-width:0;width:100%;
+  margin:0;padding:4px 2px;font-size:9px;line-height:1.1;letter-spacing:-.15px;
+  white-space:nowrap;overflow:hidden;box-sizing:border-box;
+}
+aside .sidebar-topline .page-zoom{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  width:100%;min-width:0;margin:0;padding:2px;overflow:hidden;box-sizing:border-box;
+}
+aside .sidebar-topline .page-zoom button{
+  display:flex;align-items:center;justify-content:center;width:100%;min-width:0;
+  margin:0;padding:2px 0;font-size:9px;line-height:1.1;letter-spacing:-.25px;
+  white-space:nowrap;overflow:hidden;box-sizing:border-box;
+}
+aside .sidebar-topline .global-controls .memory-count{
+  display:flex;align-items:center;justify-content:center;min-width:0;width:100%;
+  margin:0;padding:0;font-size:9px;line-height:1;white-space:nowrap;
+}
+aside .sidebar-topline .studio-launch{
+  display:flex;align-items:center;justify-content:center;width:58px;min-width:0;
+  margin:0;padding:4px 2px;font-size:9px;line-height:1.1;letter-spacing:-.15px;
+  font-weight:600;white-space:nowrap;overflow:hidden;box-sizing:border-box;
+}
+
+/* 0.15.216: compact friend SETUP editor only (not the FARM queue). */
+.profile-action-grid > .setup-friends-panel {
+  padding: 6px 7px;
+  margin: 3px 0 1px;
+  border-radius: 8px;
+  line-height: 1.25;
+}
+.profile-action-grid > .setup-friends-panel .setup-row {
+  gap: 5px;
+  margin: 2px 0;
+  min-height: 25px;
+}
+.profile-action-grid > .setup-friends-panel .setup-row > button,
+.profile-action-grid > .setup-friends-panel .setup-row > select {
+  height: 25px;
+  min-height: 25px;
+  padding: 2px 7px;
+  line-height: 18px;
+  font-size: 10px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.profile-action-grid > .setup-friends-panel .setup-actions,
+.profile-action-grid > .setup-friends-panel .setup-secondary-actions {
+  gap: 4px;
+  margin: 4px 0 0;
+}
+.profile-action-grid > .setup-friends-panel .setup-actions > button,
+.profile-action-grid > .setup-friends-panel .setup-secondary-actions > button {
+  height: 26px;
+  min-height: 26px;
+  padding: 2px 5px;
+  line-height: 18px;
+  font-size: 10px;
+  border-radius: 6px;
+}
+.profile-action-grid > .setup-friends-panel .setup-picker {
+  padding: 5px;
+  margin: 3px 0 5px;
+}
+.profile-action-grid > .setup-friends-panel .setup-search {
+  padding: 4px 6px;
+  margin-bottom: 3px;
+}
+.profile-action-grid > .setup-friends-panel .setup-list { max-height: 130px; }
+.profile-action-grid > .setup-friends-panel .setup-list label { padding: 2px 0; }
+.profile-action-grid > .setup-friends-panel > .hint { margin: 4px 0 0; }
+.profile-action-grid > .setup-friends-panel .setup-log { max-height: 100px; margin: 4px 0 0; }
+
+/* 0.15.218 — 2FA: visible secret and compact icon-only copy buttons */
+header .totp-bar #totp-secret{flex:0 0 146px;width:146px;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+header .totp-bar .totp-copy-icon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 26px;width:26px;min-width:26px;height:26px;padding:0;border-radius:7px}
+header .totp-bar .totp-copy-icon svg{display:block;flex:none}
+header .totp-bar .totp-copy-icon.is-copied{color:#167244;background:#e2f5e9;border-color:#a4d7b6}
+@media(max-width:760px){header .totp-bar #totp-secret{flex:0 1 110px;width:110px}}
+
+/* 0.15.219 — compact TOTP fields leave the available width to account data. */
+header .top-row .totp-bar{flex:0 0 auto;flex-wrap:nowrap;gap:4px;width:auto;max-width:none;min-width:0}
+header .totp-bar #totp-secret{flex:0 0 52px;width:52px;min-width:0;max-width:52px;padding:3px 5px;font-size:11px;letter-spacing:0;overflow-x:auto;text-overflow:clip}
+header .totp-bar .totp-code{flex:0 0 62px;width:62px;min-width:0;max-width:62px;font-size:12px;letter-spacing:0;text-align:center;padding:3px 3px}
+header .totp-bar .totp-copy-icon{flex:0 0 24px;width:24px;min-width:24px;height:26px}
+header .top-row .account-data{flex:1 1 0;min-width:120px}
+@media(max-width:760px){header .totp-bar #totp-secret{flex:0 0 52px;width:52px}header .top-row .totp-bar{flex-wrap:nowrap}}
+
+/* Keep all nine FARM actions in a single row, sized to their captions. */
+header .farm-control{container: farm / inline-size}
+header .farm-buttons button{padding:4px 3px;flex:1 0 auto;min-width:max-content;white-space:nowrap;font-size:clamp(9px,1.55cqi,11px);letter-spacing:-.1px}
+@container farm (max-width:530px){
+ header .farm-buttons{gap:2px}
+ header .farm-buttons button{padding-inline:2px}
+ header .farm-buttons .farm-prefix{display:none}
+}
+
+/* Use the width of both columns when the window is very narrow. */
+@media(max-width:800px){
+ header .profile-tools{position:relative;padding-top:36px;height:162px;min-height:162px;max-height:162px}
+ header .farm-control{container-type:normal}
+ header .farm-buttons{position:absolute;inset:6px 7px auto;gap:2px}
+ header .farm-buttons button{padding-inline:2px;font-size:9px}
+ header .farm-buttons .farm-prefix{display:none}
+}
+
+/* Separate FARM process controls — compact, scoped to the existing sidebar. */
+.farm-concurrency{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;min-width:0}
+.farm-concurrency label{font-size:12px;color:#a9bbd8;white-space:nowrap}
+.farm-concurrency select{width:145px;max-width:65%;min-width:0;font-size:12px;min-height:28px;padding:3px 5px}
+.farm-worker-monitor{margin-top:8px;padding:8px;border:1px solid #405979;border-radius:10px;display:flex;flex-direction:column;gap:7px}
+.farm-worker-monitor>strong{font-size:12px}
+.farm-worker-items{display:flex;flex-direction:column;gap:7px}
+.farm-worker-item{padding:7px;border:1px solid #37516d;border-radius:8px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.farm-worker-item.farm-worker-attention{border-color:#d0a36f}
+.farm-worker-line{display:flex;justify-content:space-between;gap:4px;font-size:12px}
+.farm-worker-line span{color:#c3d6ee}
+.farm-worker-item small{font-size:10px;color:#afc2db;overflow-wrap:anywhere}
+.farm-worker-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:3px}
+.farm-worker-buttons button{min-width:0;min-height:24px;padding:2px;font-size:10px;white-space:nowrap}
+
+/* The per-profile 2FA secret stays in Processing even after the worker exits.
+   The archive contains only a marker, never the plaintext key. */
+header .farm-twofa-secret{margin:5px 0;align-items:center}
+header .farm-twofa-secret code{max-width:calc(100% - 125px);white-space:nowrap;overflow:auto;overflow-wrap:normal;scrollbar-width:thin}
+header .farm-twofa-secret button{flex:0 0 25px;height:23px;padding:1px;font-size:15px;line-height:1}
+
+/* 0.15.249: compact, persistent inote links in the main FARM Processing. */
+header .farm-inote-links{display:flex;flex-direction:column;gap:3px;margin-bottom:6px;padding:5px;border:1px solid #bcd4ec;border-radius:6px;background:#edf5ff;color:#244875}
+header .farm-inote-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px}
+header .farm-inote-heading button{font-size:9px;padding:2px 5px;min-height:20px}
+header .farm-inote-row{display:grid;grid-template-columns:minmax(65px,90px) minmax(0,1fr) 25px;align-items:center;gap:4px;margin:0;min-width:0}
+header .farm-inote-row strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .farm-inote-row input{box-sizing:border-box;min-width:0;width:100%;height:23px;background:#fff;border:1px solid #cbdcf2;border-radius:4px;padding:2px 5px;color:#1d456b;font:10px ui-monospace,SFMono-Regular,monospace}
+header .farm-inote-row button{height:23px;min-height:23px;padding:1px;border:1px solid #a7c6e8;border-radius:4px;background:#dcecff;color:#204d88;font-size:13px}
+header .farm-inote-row button.copy-confirmed{background:#218655;color:white;border-color:#218655}
+
+header .farm-process .farm-process-main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;gap:3px}
+header .farm-process .farm-process-main>.farm-log{flex:1 1 0;min-height:0}
+header .farm-process .farm-process-main>.farm-inote-links{flex:0 1 auto;min-height:27px;max-height:88px;overflow:auto;scrollbar-width:thin}
+
+/* 0.15.250: concise retry/skip pair for the current FARM action. */
+.farm-queue-panel .farm-step-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;}
+.farm-queue-panel .farm-step-actions .farm-skip-profile{margin-top:0;padding:6px 3px;font-size:11px;line-height:1.25;min-width:0;white-space:normal;}
+
+/* 0.15.251: the global inote ledger belongs to the LEFT FARM panel;
+   the profile tools above the browser contain only that profile's own links. */
+.farm-inote-links{display:flex;flex-direction:column;gap:4px;min-width:0;border-radius:7px;padding:6px;}
+.farm-inote-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;font-size:10px}
+.farm-inote-heading b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.farm-inote-heading button{flex:0 0 auto;min-height:20px;padding:2px 5px;font-size:9px}
+.farm-inote-list{display:flex;flex-direction:column;gap:4px;min-width:0;overflow:auto;max-height:210px;scrollbar-width:thin;}
+.farm-inote-row{display:flex;align-items:center;gap:4px;min-width:0}
+.farm-inote-row strong{min-width:0;flex:0 0 60px;max-width:60px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.farm-inote-row input{flex:1 1 0;width:0;min-width:0;min-height:23px;height:23px;box-sizing:border-box;border-radius:5px;padding:2px 5px;font:10px ui-monospace,SFMono-Regular,monospace}
+.farm-inote-row button{flex:0 0 25px;width:25px;min-width:25px;height:23px;min-height:23px;padding:0;font-size:14px;line-height:1}
+.farm-inote-row button.copy-confirmed{background:#218655;color:white;border-color:#218655}
+.farm-note-kind{flex:0 0 auto;font-size:9px;font-weight:600;color:#5a7aa0;text-transform:uppercase;letter-spacing:.02em}
+header .farm-inote-profile{background:#edf5ff;border:1px solid #c5d8ed;color:#244875;margin:0}
+header .farm-inote-profile .farm-inote-row input{background:white;border:1px solid #cbdcf2;color:#1d456b}
+header .farm-inote-profile .farm-inote-row button{background:#dcecff;color:#204d88;border:1px solid #a7c6e8}
+header .farm-process .farm-process-main>.farm-inote-profile{flex:0 0 auto;max-height:58px;overflow:hidden}
+header .farm-process .farm-process-main>.farm-inote-links{max-height:58px}
+.farm-queue-panel .farm-inote-all{margin-top:8px;background:#1c2d45;border:1px solid #405979;color:#e7f0ff}
+.farm-queue-panel .farm-inote-all .farm-inote-list{max-height:190px}
+.farm-queue-panel .farm-inote-all .farm-inote-heading button{color:#e7f0ff;border:1px solid #506d90;background:#293e5c}
+.farm-queue-panel .farm-inote-all .farm-inote-row input{margin:0;padding:2px 5px;background:#122238;border:1px solid #435b7b;color:#d6e7ff}
+.farm-queue-panel .farm-inote-all .farm-inote-row button{margin:0;color:#dceafa;border:1px solid #4d6a91;background:#304867}
+.farm-queue-panel .farm-inote-all .farm-inote-row strong{color:#cbdcf5}
+/* Override the previous header grid layout: profile links have no name column. */
+header .farm-inote-profile .farm-inote-row{display:flex;grid-template-columns:none;min-width:0}
+header .farm-inote-profile .farm-inote-row input{flex:1 1 0;width:0;min-width:0}
+header .farm-inote-profile .farm-inote-row button{flex:0 0 25px;width:25px;min-width:25px}
+header .farm-process .farm-process-main>.farm-inote-profile{flex:0 1 auto;max-height:63px;overflow:auto;scrollbar-width:thin}
+header .farm-inote-profile .farm-inote-list{max-height:55px;overflow:auto}
+
+/* 0.15.253: compact last-run BM check in left FARM pane. */
+.farm-last-bm-list{display:flex;flex-direction:column;gap:4px;margin-top:5px;max-height:190px;overflow-y:auto;scrollbar-width:thin}
+.farm-last-bm-row{display:flex;gap:5px;align-items:center;font-size:10px;min-width:0}
+.farm-last-bm-row strong{flex:0 0 56px;max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.farm-last-bm-row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 0.15.260: one profile-by-action report for the latest FARM run. */
+.farm-report{margin:8px 0;padding:7px;border:1px solid #536c8b;border-radius:9px;min-width:0;background:#1a2c46;color:#e5f0ff;display:flex;flex-direction:column;gap:6px}
+.farm-report-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.farm-report-heading button{font-size:20px;line-height:1;padding:1px 9px}
+.farm-report-controls{display:flex;gap:5px;flex-wrap:wrap}
+.farm-report-controls button{padding:5px 7px;border:1px solid #5c83b1;background:#28466f;color:#f5faff;border-radius:7px;font-size:10px;min-height:26px}
+.farm-report-controls button:hover{background:#356398}
+.farm-report-scroller{width:100%;max-height:300px;overflow:auto;scrollbar-width:thin;border:1px solid #526987;border-radius:6px;min-width:0;background:#122137}
+.farm-report-table{border-collapse:separate;border-spacing:0;font-size:10px;line-height:1.3;width:max-content;min-width:100%;color:#eaf3ff}
+.farm-report-table th,.farm-report-table td{border-bottom:1px solid #354c6a;border-right:1px solid #354c6a;padding:6px 8px;white-space:nowrap;max-width:250px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.farm-report-table thead th{position:sticky;top:0;background:#243f61;z-index:2;font-weight:650}
+.farm-report-table tbody th{position:sticky;left:0;z-index:1;background:#1b304a;font-weight:650}
+.farm-report-table thead th:first-child{left:0;z-index:3}
+.farm-report-table .farm-report-ok{color:#92e7b5}.farm-report-table .farm-report-error{color:#ffb1a7}.farm-report-table .farm-report-skip{color:#ffc57c}.farm-report-table .farm-report-pending{color:#afc3df}
+.farm-report-table .farm-report-note{color:#91c8ff;font-family:ui-monospace,SFMono-Regular,monospace}
+.farm-report-hint{font-size:10px;color:#b5cce6;line-height:1.4}
+.farm-report-backdrop{position:fixed;inset:0;z-index:20000;background:rgba(9,19,32,.74);display:flex;align-items:center;justify-content:center;padding:24px}
+.farm-report-modal{width:min(1200px,96vw);max-height:88vh;min-height:260px;display:flex;flex-direction:column;gap:10px;padding:17px;border-radius:12px;border:1px solid #6385af;background:#1a2c46;color:#e5f0ff;box-shadow:0 12px 50px #0008}
+.farm-report-modal .farm-report-scroller{max-height:none;min-height:0;flex:1}
+.farm-report-modal .farm-report-table{font-size:12px}
+.farm-report-modal .farm-report-controls button{font-size:12px;padding:7px 11px}
+
+/* 0.15.270: compact live overview for 2–10 independent FARM workers. */
+.farm-worker-overview{display:flex;flex-direction:column;gap:6px;min-width:0}
+.farm-worker-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.farm-worker-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:6px 2px;background:#243b5a;border:1px solid #405b7b;border-radius:7px;line-height:1.2}
+.farm-worker-stat b{font-size:17px;font-variant-numeric:tabular-nums;color:#eef6ff}
+.farm-worker-stat span{font-size:10px;color:#c4d6ed;white-space:nowrap}
+.farm-worker-progress{display:flex;width:100%;height:7px;border-radius:8px;overflow:hidden;background:#354b65}
+.farm-worker-progress>span{display:block;height:100%;flex-shrink:0;transition:width 150ms ease}
+.farm-worker-progress-done{background:#56a98c}
+.farm-worker-progress-active{background:#5d95cf}
+.farm-worker-progress-error{background:#cf807e}
+.farm-worker-stats-extra{font-size:10px;color:#c3d6ee}
+
+.proxy-speed-row{display:flex;align-items:center;gap:7px;margin-top:6px;min-width:0}.proxy-library .proxy-speed-button{flex:none;margin:0;padding:4px 6px;border:1px solid #486078;border-radius:6px;background:#253a50;color:#d3e2fa;font-size:10px}.proxy-speed-row span{font-size:10px;color:#a9bfda;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+.farm-report-table td.farm-report-fblink{white-space:normal;overflow-wrap:anywhere;min-width:230px;max-width:320px}
+
+/* Update controls live behind the existing build label. */
+aside .sidebar-bottom-line{position:relative}
+aside .build-update-link{flex:0 0 auto;min-width:0;margin:0;padding:0;border:0;border-radius:4px;background:transparent;color:#8293b1;font-size:10px;line-height:1.3;text-align:left;white-space:nowrap}
+aside .build-update-link:hover,aside .build-update-link[aria-expanded=true]{color:#d3e2fa;text-decoration:underline}
+aside .update-popover{position:absolute;bottom:calc(100% + 8px);left:0;right:0;z-index:1000;margin:0;padding:12px;background:#182538;color:#e8eefc;border:1px solid #405575;border-radius:10px;box-shadow:0 8px 26px #0008;font-size:12px;line-height:1.45;max-height:65vh;overflow:auto}
+aside .update-popover .update-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+aside .update-popover p{margin:8px 0;color:#c5d4eb;overflow-wrap:anywhere}
+aside .update-popover button{background:#253a59;color:#d3e2fa;border:1px solid #405575;border-radius:8px;padding:8px 10px;font-size:12px}
+aside .update-popover button:hover:not(:disabled){background:#304b73}
+aside .update-popover button:disabled{opacity:1;background:#1b2b40;color:#aebfd7;cursor:default}
+aside .update-popover .update-close{padding:0;width:28px;height:28px;flex-shrink:0;font-size:19px;line-height:1}
+aside .update-popover .update-action{width:100%;margin-top:4px}
+aside .update-popover progress{display:block;width:100%;height:8px;margin:10px 0;accent-color:#699cff}
+
+
+aside .sidebar-bottom-line .work-time-label{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;padding:0;font-size:10px;line-height:1.3;color:#91a3ba}
+
+aside .update-popover .update-platforms{display:grid;gap:6px;margin:10px 0 6px}
+aside .update-popover .update-platforms .update-action{margin:0;background:#304b73;border-color:#506c96;color:#f5f8ff}
+aside .update-popover .update-platforms .update-action:hover:not(:disabled){background:#3a5f94}
+aside .update-popover .update-refresh{padding:7px 4px;background:transparent}
+aside .update-popover .update-notes{margin:9px 0 10px;padding-left:9px;border-left:2px solid #609cf4}
+aside .update-popover .update-notes strong{color:#aaceff;font-size:12px}
+aside .update-popover .update-notes p{margin:3px 0 0;white-space:pre-line;line-height:1.4;color:#d9e5f7}
+
+aside .bulk-bar .scope-warning{flex:1 0 100%}
+aside .scope-warning{flex:none;display:grid;font-size:11px;gap:4px;padding-bottom:6px;border-bottom:1px solid #405575;color:#ffdca5;line-height:1.4}
+aside .scope-warning label{display:flex;align-items:center;gap:6px;margin:0;color:#e4edff;cursor:pointer;font-size:11px}
+aside .scope-warning input[type=checkbox]{margin:0;width:14px;height:14px;accent-color:#448cff}
+aside .bulk-form .bulk-warning{color:#ffc7a6;font-size:11px;line-height:1.4}
+aside .bulk-form .bulk-preview{font-size:11px;color:#c5dafa;line-height:1.45;overflow-wrap:anywhere;margin:5px 0}
